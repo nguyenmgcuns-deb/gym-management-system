@@ -25,8 +25,8 @@ Checked automatically: every call in `frontend/src/api/*.js` matches a route in 
 ### Auth & profile — `frontend/src/api/auth.js`
 | Method | Path | Body | Returns |
 |---|---|---|---|
-| POST | `/api/auth/register` | `{email, password, first_name, last_name}` | `201` user |
-| POST | `/api/auth/login` | `{email, password}` | `200` token |
+| POST | `/api/auth/register` | `{email, password, first_name, last_name}`: password 8–72 chars, names 1–100 chars (trimmed) | `201` user (`400` if the email exists in any capitalisation) |
+| POST | `/api/auth/login` | `{email, password}`: email is case-insensitive | `200` token |
 | GET | `/api/users/me` | — | user `{id, email, first_name, last_name, created_at}` |
 | PUT | `/api/users/me` | `{first_name?, last_name?}` | user |
 

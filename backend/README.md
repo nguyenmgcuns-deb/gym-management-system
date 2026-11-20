@@ -48,6 +48,7 @@ On startup the app creates any missing tables and seeds a few default exercises.
 | `SECRET_KEY` | yes | long random string | Signs JWT tokens |
 | `ALGORITHM` | no (default `HS256`) | `HS256` | JWT signing algorithm |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | no (default `60`) | `60` | Token lifetime |
+| `CORS_ORIGINS` | no (default local Vite ports) | `http://localhost:5173,http://127.0.0.1:5173` | Websites allowed to call the API from a browser, comma-separated |
 
 Generate a secret key:
 
@@ -58,6 +59,10 @@ python -c "import secrets; print(secrets.token_hex(32))"
 Never commit `.env` — it is already in `.gitignore`. Only `.env.example` is committed.
 
 ## Authentication endpoints
+
+Rules on register: email is trimmed and stored lower-case (`Bob@X.com` and `bob@x.com` are the same account),
+password 8–72 characters, first and last name 1–100 characters after trimming. Login accepts any capitalisation
+of the email. Accounts created before these rules can still log in.
 
 | Method | Path | Auth | Body | Success |
 |---|---|---|---|---|

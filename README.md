@@ -67,6 +67,7 @@ again doesn't add duplicates. You can also register your own account at `/regist
 | `SECRET_KEY` | yes | output of `python -c "import secrets; print(secrets.token_hex(32))"` | Signs login tokens. Keep it secret |
 | `ALGORITHM` | no | `HS256` | JWT algorithm |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | no | `60` | How long a login lasts |
+| `CORS_ORIGINS` | no | `http://localhost:5173,http://127.0.0.1:5173` | Websites allowed to call the API (comma-separated). Add your frontend URL when deploying |
 
 **`frontend/.env`**
 
@@ -100,6 +101,7 @@ Start the backend (and the frontend for the last one) first.
 |---|---|---|
 | API smoke test | `cd backend && python tests/smoke_test.py` | Every endpoint, success and error cases |
 | Security test | `cd backend && python tests/security_test.py` | Users can't see or change each other's data; bad tokens rejected |
+| Auth test | `cd backend && python tests/auth_test.py` | Duplicate sign-ups, email capitals, password rules, CORS |
 | End-to-end | `cd frontend && npm run e2e` | register → login → dashboard → workout → exercises → complete → check in/out → water → weight → history → logout/login |
 
 The end-to-end test drives Microsoft Edge (Windows) or Chrome. Set `BROWSER_CHANNEL=chrome` to choose.
